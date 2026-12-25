@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naf3i-tools.github.io/Naf3i/sitemap.xml
