@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="نَفعي: أدوات مجانية وبسيطة لتنظيم الدراسة والحياة اليومية.">
+<title>نَفعي | أدوات ذكية لحياتك اليومية</title>
+<style>
+:root{--ink:#183344;--muted:#607987;--purple:#168b8b;--pale:#e8f7f6;--pink:#fff0e8;--mint:#e5f5ef;--line:#dcebea;--bg:#f7fbfa}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.nav{max-width:1080px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:24px;font-weight:800;color:var(--purple)}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400}.nav a{color:var(--muted);text-decoration:none;margin-inline:8px;font-size:14px}.wrap{max-width:1080px;margin:auto;padding:28px 22px}.hero{background:linear-gradient(120deg,#e4f6f4,#fff1e9);border-radius:26px;padding:48px 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:0 0 15px}.hero p{color:var(--muted);max-width:560px}.btn{border:0;border-radius:12px;background:var(--purple);color:white;padding:12px 19px;font-weight:700;cursor:pointer;font-size:15px}.hero-art{font-size:100px;text-align:center}.section-title{margin:36px 0 16px;font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 22px #32205b08}.card h3{margin:5px 0}.icon{font-size:30px}.muted{color:var(--muted);font-size:14px}.tool{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}input,textarea{width:100%;border:1px solid #ded8eb;border-radius:10px;padding:11px;margin:6px 0;font:inherit}label{font-size:13px;color:var(--muted)}.result{font-weight:700;color:var(--purple);min-height:28px}.wide{grid-column:span 2}.list{padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}.list button{background:var(--pink);border:0;border-radius:8px;padding:3px 9px;cursor:pointer}footer{margin-top:48px;background:#28213c;color:#eee;padding:28px;text-align:center}footer p{color:#d4cde3;font-size:13px}.notice{font-size:12px;color:var(--muted);margin-top:20px}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:32px 23px}.hero-art{font-size:70px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.nav a{margin-inline:3px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand">نَفعي ✦<small>أدوات بسيطة لحياة أسهل</small></div><nav><a href="#tools">الأدوات</a><a href="#about">حول الموقع</a><a href="#contact">تواصل</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><div style="color:var(--purple);font-weight:bold">مرحباً بك في نَفعي</div><h1>أدوات صغيرة،<br>فرق كبير في يومك.</h1><p>مجموعة أدوات مجانية وبسيطة تساعدك على حساب المعدل، تنظيم المهام، وتخطيط وقتك. جرّبها مباشرة دون تسجيل.</p><a href="#tools"><button class="btn">اكتشف الأدوات ←</button></a></div><div class="hero-art">📚 ✨ 🧮</div></section>
+<h2 class="section-title" id="tools">أدوات نَفعي</h2><section class="grid">
+<article class="card"><div class="icon">🧮</div><h3>حاسبة المعدل</h3><p class="muted">احسب معدل الفروض مع إمكانية تحديد معامل كل فرض.</p><div class="tool"><label for="gradeCount">شحال من فرض داز التلميذ؟</label><select id="gradeCount" onchange="renderGrades()" style="width:100%;border:1px solid #cfe2e0;border-radius:10px;padding:11px;margin:6px 0;font:inherit;background:white;color:var(--ink)"><option value="1">فرض واحد</option><option value="2">جوج فروض</option><option value="3" selected>3 فروض</option><option value="4">4 فروض</option><option value="5">5 فروض</option><option value="6">6 فروض</option><option value="7">7 فروض</option><option value="8">8 فروض</option><option value="9">9 فروض</option><option value="10">10 فروض</option></select><div id="gradeInputs"></div><button class="btn" onclick="calc()">احسب المعدل</button><div class="result" id="gradeResult" aria-live="polite"></div><p class="muted">دخل نقطة كل فرض ومعاملو. إلا ما كانش معامل خاص، خليه 1. المعدل كيتحسب حسب المعاملات.</p>
+<div style="border-top:2px dashed var(--line);margin-top:20px;padding-top:16px">
+<h4 style="margin:0 0 6px">📘 حاسبة معدل الدورة كاملة</h4>
+<p class="muted">دخل المواد، وعدد الفروض فكل مادة، ونقطها. الموقع غادي يحسب معدل كل مادة ثم المعدل العام للدورة بالمعاملات.</p>
+<label for="subjectCount">عدد المواد</label>
+<select id="subjectCount" onchange="renderSubjects()" style="width:100%;border:1px solid #cfe2e0;border-radius:10px;padding:11px;margin:6px 0;font:inherit;background:white;color:var(--ink)">
+<option value="1">مادة وحدة</option><option value="2">جوج مواد</option><option value="3" selected>3 مواد</option><option value="4">4 مواد</option><option value="5">5 مواد</option><option value="6">6 مواد</option><option value="7">7 مواد</option><option value="8">8 مواد</option><option value="9">9 مواد</option><option value="10">10 مواد</option><option value="11">11 مادة</option><option value="12">12 مادة</option><option value="13">13 مادة</option><option value="14">14 مادة</option><option value="15">15 مادة</option>
+</select>
+<div id="subjectInputs"></div>
+<button class="btn" onclick="calcTerm()">احسب معدل الدورة</button>
+<div class="result" id="termResult" aria-live="polite"></div>
+<p class="muted">طريقة الحساب: معدل المادة هو متوسط فروضها (بنفس الوزن)، ثم المعدل العام هو مجموع (معدل كل مادة × معاملها) مقسوماً على مجموع المعاملات. إذا كانت مؤسستك تعتمد أوزاناً مختلفة للفروض، استعملي حاسبة الفروض أعلاه لحساب معدل المادة أولاً.</p>
+</div></div></article></div></article>
+<article class="card"><div class="icon">✅</div><h3>منظّم المهام</h3><p class="muted">كتب مهامك اليومية وعلّم على اللي كملتي.</p><div class="tool"><input id="taskInput" placeholder="مهمة جديدة..."><button class="btn" onclick="addTask()">أضف المهمة</button><ul class="list" id="tasks"></ul></div></article>
+<article class="card"><div class="icon">⏳</div><h3>مؤقّت التركيز</h3><p class="muted">جلسة تركيز قصيرة مع استراحة.</p><div class="tool"><div id="timer" style="font-size:38px;font-weight:bold;text-align:center;color:var(--purple)">25:00</div><div style="display:flex;gap:8px"><button class="btn" onclick="startTimer()">ابدأ</button><button class="btn" style="background:#aaa" onclick="pauseTimer()">إيقاف</button><button class="btn" style="background:#e9e1f8;color:var(--ink)" onclick="resetTimer()">إعادة</button></div></div></article>
+</section>
+<section class="card wide" id="about" style="margin-top:18px"><h2>علاش نَفعي؟</h2><p class="muted">الهدف ديالنا هو نوفروا أدوات عملية وسهلة الاستعمال للجميع. هاد النسخة أولية، وغادي نطوروها بإضافة أدوات ومحتوى مفيد بناءً على احتياجات الزوار.</p></section>
+<p class="notice">تنبيه: النتائج الحسابية للمساعدة والتنظيم فقط. راجع المعطيات قبل اعتمادها في القرارات المهمة.</p>
+</main><footer id="contact"><strong>نَفعي ✦</strong><p>أدوات مجانية لحياة يومية أسهل.</p><p>للتواصل: أضف هنا بريدك الإلكتروني المهني قبل نشر الموقع.</p><small>© <span id="year"></span> نَفعي — جميع الحقوق محفوظة</small></footer>
+<script>
+function renderGrades(){
+ let count=Number(document.getElementById('gradeCount').value),box=document.getElementById('gradeInputs');
+ let old=Array.from(box.querySelectorAll('.grade-row')).map(row=>({grade:row.querySelector('.grade-value').value,coef:row.querySelector('.grade-coef').value}));
+ box.innerHTML='';
+ for(let i=0;i<count;i++){
+  let row=document.createElement('div');row.className='grade-row';row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0;padding:10px;background:var(--pale);border-radius:12px';
+  let gradeWrap=document.createElement('div'),coefWrap=document.createElement('div');
+  let gl=document.createElement('label');gl.textContent='نقطة الفرض '+(i+1);
+  let gi=document.createElement('input');gi.className='grade-value';gi.type='number';gi.min='0';gi.max='20';gi.step='0.01';gi.placeholder='مثلاً 14';gi.value=old[i]?.grade||'';gi.style.cssText='width:100%;border:1px solid #cfe2e0;border-radius:10px;padding:10px;margin:5px 0;font:inherit';
+  let cl=document.createElement('label');cl.textContent='المعامل';
+  let ci=document.createElement('input');ci.className='grade-coef';ci.type='number';ci.min='0.01';ci.step='0.01';ci.placeholder='1';ci.value=old[i]?.coef||'1';ci.style.cssText=gi.style.cssText;
+  gradeWrap.append(gl,gi);coefWrap.append(cl,ci);row.append(gradeWrap,coefWrap);box.append(row);
+ }
+ document.getElementById('gradeResult').textContent='';
+}
+function calc(){
+ let rows=Array.from(document.querySelectorAll('.grade-row')),out=document.getElementById('gradeResult');
+ let entries=rows.map(row=>({grade:row.querySelector('.grade-value').value,coef:row.querySelector('.grade-coef').value}));
+ if(entries.some(x=>x.grade===''||!Number.isFinite(Number(x.grade))||Number(x.grade)<0||Number(x.grade)>20||x.coef===''||!Number.isFinite(Number(x.coef))||Number(x.coef)<=0)){out.textContent='تأكد من إدخال جميع النقط بين 0 و20، ومعامل أكبر من 0 لكل فرض.';return}
+ let weighted=entries.reduce((sum,x)=>sum+Number(x.grade)*Number(x.coef),0),total=entries.reduce((sum,x)=>sum+Number(x.coef),0),average=weighted/total;
+ out.textContent='المعدل بالمعاملات: '+average.toFixed(2)+' / 20';
+}
+function renderSubjects(){
+ let count=Number(document.getElementById('subjectCount').value),box=document.getElementById('subjectInputs');
+ let old=Array.from(box.querySelectorAll('.subject-row')).map(row=>({name:row.querySelector('.subject-name').value,coef:row.querySelector('.subject-coef').value,testCount:row.querySelector('.subject-test-count').value,grades:Array.from(row.querySelectorAll('.subject-test-grade')).map(x=>x.value)}));
+ box.innerHTML='';
+ for(let i=0;i<count;i++){
+  let data=old[i]||{name:'',coef:'1',testCount:'2',grades:[]};
+  let row=document.createElement('div');row.className='subject-row';row.style.cssText='margin:10px 0;padding:13px;background:var(--mint);border:1px solid var(--line);border-radius:13px';
+  let head=document.createElement('div');head.style.cssText='display:grid;grid-template-columns:1.2fr .8fr;gap:9px';
+  function makeField(label,cls,type,value,placeholder,min,max){let wrap=document.createElement('div'),lab=document.createElement('label'),input=document.createElement('input');lab.textContent=label;input.className=cls;input.type=type;input.value=value;input.placeholder=placeholder;input.style.cssText='width:100%;border:1px solid #cfe2e0;border-radius:9px;padding:9px;margin:5px 0;font:inherit;background:white';if(type==='number'){input.min=min;input.max=max;input.step='0.01'}wrap.append(lab,input);return wrap}
+  head.append(makeField('اسم المادة','subject-name','text',data.name,'مثلاً الرياضيات'),makeField('معامل المادة','subject-coef','number',data.coef||'1','1','0.01',''));
+  let countWrap=document.createElement('div'),cl=document.createElement('label'),sel=document.createElement('select');cl.textContent='عدد الفروض في هذه المادة';sel.className='subject-test-count';sel.style.cssText='display:block;width:100%;border:1px solid #cfe2e0;border-radius:9px;padding:9px;margin:5px 0 8px;font:inherit;background:white';
+  for(let n=1;n<=10;n++){let opt=document.createElement('option');opt.value=String(n);opt.textContent=n+' '+(n===1?'فرض':'فروض');if(n===Number(data.testCount||2))opt.selected=true;sel.append(opt)}
+  countWrap.append(cl,sel);let grades=document.createElement('div');grades.className='subject-tests';
+  function drawTestInputs(){let n=Number(sel.value),vals=Array.from(grades.querySelectorAll('.subject-test-grade')).map(x=>x.value);if(!vals.length)vals=data.grades||[];grades.innerHTML='';grades.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px';for(let j=0;j<n;j++){let wrap=document.createElement('div'),lab=document.createElement('label'),input=document.createElement('input');lab.textContent='نقطة الفرض '+(j+1);input.className='subject-test-grade';input.type='number';input.min='0';input.max='20';input.step='0.01';input.placeholder='من 0 حتى 20';input.value=vals[j]||'';input.style.cssText='width:100%;border:1px solid #cfe2e0;border-radius:9px;padding:9px;margin:5px 0;font:inherit;background:white';wrap.append(lab,input);grades.append(wrap)}}
+  sel.addEventListener('change',drawTestInputs);row.append(head,countWrap,grades);box.append(row);drawTestInputs();
+ }
+ document.getElementById('termResult').textContent='';
+}
+function calcTerm(){
+ let rows=Array.from(document.querySelectorAll('.subject-row')),out=document.getElementById('termResult');
+ let entries=rows.map(row=>({name:row.querySelector('.subject-name').value.trim(),coef:row.querySelector('.subject-coef').value,grades:Array.from(row.querySelectorAll('.subject-test-grade')).map(x=>x.value)}));
+ if(entries.some(x=>!x.name||x.coef===''||!Number.isFinite(Number(x.coef))||Number(x.coef)<=0||!x.grades.length||x.grades.some(g=>g===''||!Number.isFinite(Number(g))||Number(g)<0||Number(g)>20))){out.textContent='تأكد من اسم كل مادة، وإدخال جميع النقط بين 0 و20، ومعامل أكبر من 0.';return}
+ let subjects=entries.map(x=>({name:x.name,average:x.grades.reduce((a,g)=>a+Number(g),0)/x.grades.length,coef:Number(x.coef)}));
+ let weighted=subjects.reduce((sum,x)=>sum+x.average*x.coef,0),total=subjects.reduce((sum,x)=>sum+x.coef,0),average=weighted/total;
+ out.innerHTML='';let title=document.createElement('div');title.textContent='المعدل العام للدورة: '+average.toFixed(2)+' / 20';title.style.cssText='font-size:20px;font-weight:800;margin:8px 0;color:var(--purple)';out.append(title);
+ let details=document.createElement('div');details.style.cssText='margin-top:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px';subjects.forEach(x=>{let line=document.createElement('div');line.style.cssText='display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)';let name=document.createElement('span');name.textContent=x.name+' (معامل '+x.coef+')';let val=document.createElement('strong');val.textContent=x.average.toFixed(2)+'/20';line.append(name,val);details.append(line)});out.append(details);
+}
+function addTask(){let i=document.getElementById('taskInput'),v=i.value.trim();if(!v)return;let li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=v;b.textContent='حذف';b.onclick=()=>li.remove();li.append(s,b);document.getElementById('tasks').append(li);i.value=''}
+let remaining=1500,interval=null;function show(){document.getElementById('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}function startTimer(){if(interval)return;interval=setInterval(()=>{if(remaining>0){remaining--;show()}else{pauseTimer();alert('أحسنت! انتهت جلسة التركيز. خذ استراحة قصيرة.')}},1000)}function pauseTimer(){clearInterval(interval);interval=null}function resetTimer(){pauseTimer();remaining=1500;show()}document.getElementById('year').textContent=new Date().getFullYear();renderGrades();renderSubjects();
+</script></body></html>
